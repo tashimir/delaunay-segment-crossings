@@ -1,0 +1,66 @@
+% The planar cuts span a common disk for the two sampled cones.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\definecolor{ink}{HTML}{233840}
+\definecolor{plum}{HTML}{76375F}
+\definecolor{sea}{HTML}{286575}
+\definecolor{cold}{HTML}{7FA4AF}
+\definecolor{leaf}{HTML}{40766C}
+\definecolor{amber}{HTML}{BD692D}
+\definecolor{rust}{HTML}{A14822}
+\definecolor{skin}{HTML}{F5BC76}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round,font=\small,text=ink,
+every node/.style={inner sep=.35mm,outer sep=0pt},head/.style={anchor=west,font=\sffamily\small\bfseries},
+note/.style={font=\footnotesize\sffamily},thread/.style={draw=sea!70!white,line width=.4pt},
+hidden/.style={dash pattern=on 1.7pt off 1.3pt},w/.style={line width=.34pt,draw=white}]
+\path[use as bounding box] (0,0) rectangle (156,62);
+\node[head] at (1,58.7) {(a)\enspace Locate a cut};
+\node[head] at (45.8,58.7) {(b)\enspace Enclose a disk};
+\node[head] at (91.6,58.7) {(c)\enspace Cover both sides};
+\path[draw=plum!93!black,line width=.9pt] (21.7,33)--(37.7,10.4);
+\path[fill=sea!9,fill opacity=.82] (1.2,26)--(33.9,26)--(43,38)--(10.3,38) --cycle;
+\path[draw=cold!75,line width=.42pt] (1.2,26)--(10.3,38)--(43,38);
+\path[draw=sea!78,line width=.62pt] (43,38)--(33.9,26)--(1.2,26);
+\path[hidden,draw=plum!66,line width=.62pt] (21.7,33)--(26.656,26);
+\path[hidden,draw=sea!88,line width=.57pt] (13.7,44.3)--(13.7,33);
+\path[draw=sea!82,line width=.42pt] (13.7,35.05)--(15.75,35.05)--(15.75,33);
+\path[draw=plum!90!black,line width=1.05pt] (13.7,44.3)--(21.7,33);
+\path[draw=sea,line width=.65pt] (13.7,33)--(21.7,33);
+\path[draw=sea,fill=white,line width=.75pt] (13.7,33) circle[radius=0.75mm];
+\path[fill=plum,draw=white,line width=.29pt] (21.7,33.98)--(22.68,33)--(21.7,32.02)--(20.72,33) --cycle;
+\path[fill=plum!96!black,w] (13.7,44.3) circle[radius=0.88mm];
+\path[fill=plum!96!black,w] (37.7,10.4) circle[radius=0.88mm];
+\node[] at (13.5,47.1) {$X_i$};
+\node[anchor=west] at (39.4,10.3) {$X_-$};
+\node[text=sea] at (36.2,35.3) {$H$};
+\node[text=sea] at (9.3,29.6) {$\pi X_i$};
+\path[thread] (11.45,30.45)--(13.05,32.25);
+\node[text=plum,note] at (27.9,35.35) {cut};
+\path[draw=plum!71,line width=.38pt] (25.7,34.65)--(22.35,33.48);
+\path[hidden,draw=sea!53,line width=.34pt] (13.7,32.05)--(13.7,21.5);
+\path[hidden,draw=sea!53,line width=.34pt] (21.7,31.95)--(21.7,21.5);
+\path[thread] (13.7,22)--(21.7,22);
+\path[thread] (13.7,21.4)--(13.7,22.6);
+\path[thread] (21.7,21.4)--(21.7,22.6);
+\node[text=sea] at (17.7,18.8) {$O(t^2)$};
+\path[fill=sea!5,draw=cold!60,line width=.30pt] (47,16)--(86.2,16)--(86.2,47)--(47,47) --cycle;
+\path[fill=plum!8,draw=plum!68,line width=.63pt] (50,30)--(54.3,39.6)--(63.7,44.1)--(77,41.5)--(83,32.2)--(77.9,21.3)--(64.5,18.4)--(54.1,21.8) --cycle;
+\path[fill=sea!22,draw=sea,line width=.85pt] (66,30.8) circle[radius=8.4mm];
+\path[fill=plum,draw=white,line width=.29pt] (50,30.8)--(50.8,30)--(50,29.2)--(49.2,30) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (54.3,40.4)--(55.1,39.6)--(54.3,38.8)--(53.5,39.6) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (63.7,44.9)--(64.5,44.1)--(63.7,43.3)--(62.9,44.1) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (77,42.3)--(77.8,41.5)--(77,40.7)--(76.2,41.5) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (83,33)--(83.8,32.2)--(83,31.4)--(82.2,32.2) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (77.9,22.1)--(78.7,21.3)--(77.9,20.5)--(77.1,21.3) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (64.5,19.2)--(65.3,18.4)--(64.5,17.6)--(63.7,18.4) --cycle;
+\path[fill=plum,draw=white,line width=.29pt] (54.1,22.6)--(54.9,21.8)--(54.1,21)--(53.3,21.8) --cycle;
+\path[fill=ink] (66,30.8) circle[radius=0.47mm];
+\node[anchor=west] at (67,30.5) {$q$};
+\node[text=sea] at (62.5,34.4) {$D$};
+\node[text=sea] at (82.8,43.8) {$H$};
+\node[note,text=sea] at (66.6,10.9) {view normal to $H$};
+\end{tikzpicture}\end{document}

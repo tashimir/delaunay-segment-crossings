@@ -1,0 +1,11 @@
+name = "DelaunayCrossings"
+version = "0.1.0"
+defaultTargets = ["Crossings"]
+
+[[require]]
+name = "TakensFormal"
+git = "https://github.com/Project-Navi/takens-formalization"
+rev = "d05c1c0b20d916385059c8fbb9fd643bbaff0abf"
+
+[[lean_lib]]
+name = "Crossings"

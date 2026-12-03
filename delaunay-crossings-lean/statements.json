@@ -1,0 +1,285 @@
+{
+  "title": "How Many Delaunay Cells Does a Segment Cross for Random Sites on a Manifold?",
+  "source_sha256": "a1e2969ff449f261d1e18ee4a5577dced75aae477af3ee93f1f842a6e91530c6",
+  "pdf_sha256": "5a9ef6e1cb77e878b829ca0e336fae9b4b8609124953bd4ac696bd39c4f83b2c",
+  "results": [
+    {
+      "label": "thm:manifold-generic",
+      "number": "1.1",
+      "page": 2,
+      "source": "sections/introduction.tex",
+      "lines": [
+        22,
+        29
+      ],
+      "sha256": "02ca690740e33161056856863dbdd5428dd1f6401b8538829b8b8748f0cb3c43",
+      "declaration": "Crossings.Manuscript.generic_manifold_crossing_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:volume",
+      "number": "2.1",
+      "page": 4,
+      "source": "sections/volume.tex",
+      "lines": [
+        38,
+        44
+      ],
+      "sha256": "a98b4c61a3f54c9238bba166faea876ebf295eb57569f2c4c3dfab85e307591c",
+      "declaration": "Crossings.Manuscript.volume_crossing_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "thm:manifold-fixed",
+      "number": "3.1",
+      "page": 9,
+      "source": "sections/regular.tex",
+      "lines": [
+        49,
+        55
+      ],
+      "sha256": "d758168409129745e9318383bd3dd1ac85e83eb8b05acdcd740a8314efddaf06",
+      "declaration": "Crossings.Manuscript.fixed_embedding_crossing_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "lem:window-count",
+      "number": "3.2",
+      "page": 10,
+      "source": "sections/regular.tex",
+      "lines": [
+        70,
+        72
+      ],
+      "sha256": "3bc822da2163f4b607d90e8234ab817347abef9874137530c94cd0130862bf3e",
+      "declaration": "Crossings.Manuscript.local_window_count",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "lem:powers",
+      "number": "3.3",
+      "page": 11,
+      "source": "sections/regular.tex",
+      "lines": [
+        109,
+        116
+      ],
+      "sha256": "28cf8f07d7ad5097d564e279ad10ed89f4dc170eb0ce7354c271601ab76dc555",
+      "declaration": "Crossings.Manuscript.support_power_comparison",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:pencil-count",
+      "number": "4.1",
+      "page": 24,
+      "source": "sections/generic.tex",
+      "lines": [
+        153,
+        159
+      ],
+      "sha256": "151d17a15ac1d5f0345bdadb1b4e4162910cbc109a93283688a45df89adfcda0",
+      "declaration": "Crossings.Manuscript.crossing_interface_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:product-walk",
+      "number": "5.1",
+      "page": 27,
+      "source": "sections/axial.tex",
+      "lines": [
+        27,
+        39
+      ],
+      "sha256": "846e3cfa24b910fc49faa0e30ba189ad08a2c1e8508cb19a95a0f614aadf6a87",
+      "declaration": "Crossings.Manuscript.axial_product_crossings",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "lem:slice-window",
+      "number": "5.2",
+      "page": 29,
+      "source": "sections/axial.tex",
+      "lines": [
+        56,
+        62
+      ],
+      "sha256": "26db058e9e9843fdd53b81386e8a60912539ee308ab498499b0209e4cbad8ed8",
+      "declaration": "Crossings.Manuscript.slice_window_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "cor:axial-spheroid",
+      "number": "5.3",
+      "page": 30,
+      "source": "sections/axial.tex",
+      "lines": [
+        92,
+        99
+      ],
+      "sha256": "0394a9adea93cbf8eb54513456c0857e69affe33f23a1db7339815d5f0e87c44",
+      "declaration": "Crossings.Manuscript.axial_spheroid_crossings",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "cor:product-dimensions",
+      "number": "5.4",
+      "page": 32,
+      "source": "sections/axial.tex",
+      "lines": [
+        124,
+        126
+      ],
+      "sha256": "71bdd2fd45e387029b530fc8a3314e97d71662b50e7710c3f29b3b1f126ff35c",
+      "declaration": "Crossings.Manuscript.analytic_manifolds_linear_growth",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:shortest",
+      "number": "5.5",
+      "page": 32,
+      "source": "sections/axial.tex",
+      "lines": [
+        140,
+        146
+      ],
+      "sha256": "d57aa2681b30eb4b8d430e03c51c15ea20be0154ebc7e141b4c958dc95d1888e",
+      "declaration": "Crossings.Manuscript.triaxial_ellipsoid_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "thm:quartic-curve",
+      "number": "6.1",
+      "page": 33,
+      "source": "sections/curves.tex",
+      "lines": [
+        16,
+        22
+      ],
+      "sha256": "60df30f4d76d93675c028761b2f0614a3f62fd57c69c27cf7c8d7388b0257ec9",
+      "declaration": "Crossings.Manuscript.analytic_curve_quartic_lower_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:four-sites",
+      "number": "6.2",
+      "page": 36,
+      "source": "sections/curves.tex",
+      "lines": [
+        70,
+        76
+      ],
+      "sha256": "7129795832ba4eb14ea939dd1eb1673cd29c5b2cd0cccb1b8e8595629eaa55ec",
+      "declaration": "Crossings.Manuscript.analytic_four_site_criterion",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "lem:circle",
+      "number": "6.3",
+      "page": 39,
+      "source": "sections/curves.tex",
+      "lines": [
+        143,
+        149
+      ],
+      "sha256": "4b1845ebf3ebe1860a229265a5206672c12b151d01f58ba904c8d8eab0af81db",
+      "declaration": "Crossings.Manuscript.contact_triangle_and_endpoints",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "prop:exact-family",
+      "number": "6.4",
+      "page": 40,
+      "source": "sections/curves.tex",
+      "lines": [
+        163,
+        165
+      ],
+      "sha256": "e6ea2b029fa966b8fa3e76606b6be25987b57acfeff9948d5c157f7278ea2567",
+      "declaration": "Crossings.Manuscript.persistent_quartic_contact_family",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "cor:smooth-curve",
+      "number": "6.5",
+      "page": 42,
+      "source": "sections/curves.tex",
+      "lines": [
+        195,
+        197
+      ],
+      "sha256": "a8463f9d7e0809aa345ba3bcc84227676ddc23ab81a0025019ecc3ac37ef8d74",
+      "declaration": "Crossings.Manuscript.smooth_curve_quartic_lower_bound",
+      "module": "Crossings/Manuscript.lean"
+    },
+    {
+      "label": "cor:analytic-link",
+      "number": "6.6",
+      "page": 42,
+      "source": "sections/curves.tex",
+      "lines": [
+        214,
+        216
+      ],
+      "sha256": "89bfd2a057776050ca16cb6b088fd1ebe7d8e2bc1f969f8125d316f094785661",
+      "declaration": "Crossings.Manuscript.analytic_link_quartic_lower_bound",
+      "module": "Crossings/Manuscript.lean"
+    }
+  ],
+  "other_statements": [
+    {
+      "name": "segment_avoidance",
+      "source": "sections/regular.tex",
+      "lines": [
+        170,
+        171
+      ],
+      "sha256": "737a97a2c6659070dd9766e6aeeeb7a07399e0492cd125cf6677f7b97a515698",
+      "declaration": "Crossings.SoCG.segment_avoidance",
+      "module": "Crossings/SoCG/Supplement/SegmentAvoidanceArbitrary.lean"
+    },
+    {
+      "name": "segment_Lp",
+      "source": "sections/regular.tex",
+      "lines": [
+        86,
+        86
+      ],
+      "sha256": "50616dbee6355d5a25fe16d3bd4020ffc6c684ca1e96141b17be90de0be1b028",
+      "declaration": "Crossings.SoCG.passage_segment_Lp",
+      "module": "Crossings/SoCG/GEN.lean"
+    },
+    {
+      "name": "shared_support",
+      "source": "sections/regular.tex",
+      "lines": [
+        174,
+        175
+      ],
+      "sha256": "bec55cc667c77705db935757c925a140e9649b571642a6ffbd88a6daebcebbd3",
+      "declaration": "Crossings.SoCG.passage_shared_support",
+      "module": "Crossings/SoCG/GEN.lean"
+    },
+    {
+      "name": "fixed_embedding",
+      "source": "sections/generic.tex",
+      "lines": [
+        198,
+        198
+      ],
+      "sha256": "052f697da4be53866a0058bc625932db5b88ba1af6fa9970c7904b822bb091b7",
+      "declaration": "Crossings.SoCG.passage_fixed_embedding",
+      "module": "Crossings/SoCG/GEN.lean"
+    },
+    {
+      "name": "moving_contacts",
+      "source": "sections/experiments.tex",
+      "lines": [
+        42,
+        60
+      ],
+      "sha256": "fba970ffcac9fab9a5dfb5d9a7161ca0674a19eac2bdc04f433201eb81f7539f",
+      "declaration": "Crossings.SoCG.passage_moving_contacts",
+      "module": "Crossings/SoCG/EXP.lean"
+    }
+  ]
+}

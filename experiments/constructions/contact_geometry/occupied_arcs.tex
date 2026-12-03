@@ -1,0 +1,104 @@
+% Witness arcs and Delaunay triangles near two contacts of an ellipse.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{20343D}
+\definecolor{slate}{HTML}{61808D}
+\definecolor{purple}{HTML}{763A63}
+\definecolor{blue}{HTML}{2B6784}
+\definecolor{orange}{HTML}{AB4D22}
+\definecolor{gold}{HTML}{F4B980}
+\definecolor{green}{HTML}{438D77}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\small,line cap=round,line join=round,
+ every node/.style={inner sep=.25mm,outer sep=0pt},
+ head/.style={anchor=west,font=\sffamily\small\bfseries},
+ note/.style={font=\sffamily\footnotesize},
+ leader/.style={draw=slate,line width=.43pt},
+ contact/.style={fill=ink,draw=white,line width=.28pt},
+ witness/.style={draw=purple!90!black,fill=white,line width=.68pt},
+ vertex/.style={draw=white,fill=ink!94!black,line width=.85pt},
+ supporting/.style={draw=ink!70,line width=.58pt,dash pattern=on 2.4pt off 1.7pt},
+ zoomline/.style={draw=slate!40,line width=.34pt,dash pattern=on 1.5pt off 1.65pt}]
+\path[use as bounding box] (0,3) rectangle (156,64);
+\node[head] at (1,60.3) {(a)\enspace Four occupied witness arcs};
+\node[head] at (80.0,60.3) {(b)\enspace Zoom near the query disk};
+\draw[zoomline] (47.82,45.92)--(82.08,53.92) (47.82,16.48)--(82.08,8.48);
+\pgfmathsetmacro{\arcInner}{acos(6.75/32)}
+\pgfmathsetmacro{\arcOuter}{acos(10.7/32)}
+\pgfmathsetmacro{\collectorRight}{acos(9.3/32)}
+\pgfmathsetmacro{\collectorLeft}{acos(-9.2/32)}
+\newcommand{\sites}{
+ \foreach \i/\u in {0/-31,1/-24,2/-14,3/-7,4/-3,5/.7,6/4.5,7/8.2,8/15,9/26,10/31.5}
+   \coordinate (s\i) at (\u,{15*sqrt(1-(\u/32)^2)});
+ \foreach \i/\u in {11/-31.8,12/-23,13/-14.6,14/-7.5,15/-4,16/-.8,17/2.9,18/7.8,19/14.4,20/25,21/30.1}
+   \coordinate (s\i) at (\u,{-15*sqrt(1-(\u/32)^2)});
+}
+\begin{scope}[shift={(33.1,31.2)}]
+\begin{scope}[x=.92mm,y=.92mm]
+\sites
+\path[fill=slate!5,draw=slate,line width=.6pt] (0,0) ellipse (32 and 15);
+\path[fill=blue!14,draw=blue!78,line width=.64pt] (s3)--(s7)--(s18)--(s14)--cycle;
+\draw[supporting] (0,0) circle (15);
+\foreach \a/\b in {\arcOuter/\arcInner,{180-\arcInner}/{180-\arcOuter},
+                     {180+\arcOuter}/{180+\arcInner},{360-\arcInner}/{360-\arcOuter}}
+ \draw[purple,line width=3.1pt,line cap=butt]
+   ({32*cos(\a)},{15*sin(\a)}) arc[start angle=\a,end angle=\b,x radius=29.44mm,y radius=13.8mm];
+\foreach \i in {0,...,21} \fill[slate!85] (s\i) circle[radius=.30mm];
+\foreach \i in {3,7,18,14} \path[witness] (s\i) circle[radius=.70mm];
+\filldraw[fill=white,draw=blue,line width=.7pt] (0,0) circle (6.6);
+\filldraw[fill=gold!60,draw=orange,line width=.8pt] (0,0) circle (3.3);
+\fill[ink] (0,0) circle[radius=.31mm];
+\node[anchor=west] at (.65,.68) {$q$};
+\draw[zoomline] (-16,-16) rectangle (16,16);
+\end{scope}
+\end{scope}
+\draw[purple,line width=3pt,line cap=butt] (3.0,53.0)--(6.6,53.0);
+\path[witness] (4.8,53.0) circle[radius=.70mm];
+\node[note,anchor=west,text=purple] at (7.4,53.0) {witness site};
+\node[note,anchor=west,text=blue] at (1.1,47.8) {witness hull};
+\draw[leader] (16.3,47.8)--(18.1,47.8)--(26.47,34.5);
+\path[contact] (33.1,45.0)--(32.36,46.55)--(33.84,46.55)--cycle;
+\path[contact] (33.1,17.4)--(32.36,15.85)--(33.84,15.85)--cycle;
+\node[note,anchor=south] at (33.1,47.0) {contact};
+\node[note,anchor=north] at (33.1,15.4) {contact};
+\node[note,anchor=west,text=ink] at (1.1,12.2) {supporting circle};
+\draw[leader] (16.0,14.0)--(19.0,17.0)--(22.526,22.329);
+\node[note,anchor=west,text=blue] at (63.4,37.55) {enclosed disk};
+\draw[leader] (62.8,37.5)--(60.9,37.5)--(38.87,33.07);
+\begin{scope}[shift={(104.8,31.2)}]
+\begin{scope}[x=1.42mm,y=1.42mm]
+\sites
+\clip (-16,-16) rectangle (16,16);
+\path[fill=slate!4,draw=slate!80,line width=.5pt] (0,0) ellipse (32 and 15);
+\foreach \i/\j/\k in {
+ 0/1/12,0/11/12,1/2/12,2/3/14,2/12/13,2/13/14,3/4/15,3/14/15,4/5/16,4/15/16,
+ 5/6/17,5/16/17,6/7/18,6/17/18,7/8/19,7/18/19,8/9/20,8/19/20,9/10/21,9/20/21}
+ \draw[slate!39,line width=.29pt] (s\i)--(s\j)--(s\k)--cycle;
+\foreach \i/\j/\k/\shade in {4/15/16/36,4/5/16/10,5/16/17/36,5/6/17/10}
+ \path[fill=blue!\shade,draw=blue!85,line width=.71pt] (s\i)--(s\j)--(s\k)--cycle;
+\draw[blue!74,line width=.54pt] (0,0) circle (6.6);
+\path[fill=gold,fill opacity=.30,draw=orange,line width=.86pt] (0,0) circle (3.3);
+\fill[ink] (0,0) circle[radius=.28mm];
+\node[anchor=west] at (.5,1.0) {$q$};
+\foreach \a/\b in {\collectorRight/\collectorLeft,{360-\collectorLeft}/{360-\collectorRight}}
+ \draw[green,line width=2.15pt]
+   ({32*cos(\a)},{15*sin(\a)}) arc[start angle=\a,end angle=\b,x radius=45.44mm,y radius=21.3mm];
+\foreach \i in {0,...,21} \fill[slate!90] (s\i) circle[radius=.33mm];
+\foreach \i in {4,5,6,15,16,17} \path[vertex] (s\i) circle[radius=1.12mm];
+\foreach \i/\u/\v in {1/-2.5257/-8.8,2/-1.0795/8.8,3/.9794/-8.8,4/2.6652/8.8}
+ \node[font=\sffamily\bfseries\footnotesize,inner sep=0pt] at (\u,\v) {\i};
+\end{scope}
+\end{scope}
+\draw[slate!52,line width=.42pt] (82.08,8.48) rectangle (127.52,53.92);
+\path[vertex] (131.15,50.1) circle[radius=1.12mm];
+\node[note,anchor=west] at (133.15,50.1) {six vertices};
+\node[note,anchor=west,text=orange] at (132.0,31.75) {query disk};
+\draw[orange!84,line width=.42pt] (131.4,31.72)--(129.0,31.72)--(109.375,32.20);
+\node[note,anchor=west,text=green!66!black] at (131.0,16.35) {collector arcs};
+\draw[green!70!black,line width=.42pt] (130.6,16.25)--(129.0,16.25)--(117.00,10.68);
+\end{tikzpicture}
+\end{document}

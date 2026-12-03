@@ -1,0 +1,21 @@
+-- Sampling laws, coherent triangulations and contact conditions for the crossing bounds.
+import Crossings.SoCG.CountIdentity
+import Crossings.SoCG.Supplement.CountIdentityPrinted
+import Crossings.SoCG.Supplement.CoherentInstances
+import Crossings.SoCG.Supplement.CoherentSquareCount
+import Crossings.SoCG.Supplement.CoherentLabels
+import Crossings.SoCG.Supplement.GenericTable
+import Crossings.SoCG.Supplement.GenericCombined
+import Crossings.SoCG.Supplement.ExampleGPrinted
+import Crossings.SoCG.Supplement.ExamplesNonVacuity
+import Crossings.SoCG.Supplement.ExampleGReadings
+import Crossings.SoCG.Supplement.ProductLifted
+import Crossings.SoCG.Supplement.ProductCoverage
+import Crossings.SoCG.Supplement.QuarticCanonical
+import Crossings.SoCG.Supplement.HelixBitangent
+import Crossings.SoCG.Supplement.CurveLawUnique
+import Crossings.SoCG.Supplement.LinkLawUnique
+import Crossings.SoCG.Supplement.CoverPremise
+import Crossings.SoCG.Supplement.IntrinsicFailure
+import Crossings.SoCG.Supplement.IntrinsicFailureRules
+import Crossings.SoCG.Supplement.SegmentAvoidanceArbitrary

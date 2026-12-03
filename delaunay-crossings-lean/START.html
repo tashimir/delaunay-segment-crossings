@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delaunay crossings for random sites on a manifold</title><style>
+:root{color-scheme:light;--ink:#18272c;--brand:#145950;--pale:#eff5f3;--line:#c8d5d1;--bg:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:2rem clamp(1rem,5vw,4rem) 5rem}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.2rem);max-width:23em;margin:.4rem 0 1rem}h2{font-size:1.75rem;margin:2.6rem 0 .65rem}h3{font-size:1.35rem;margin:.3rem 0 .65rem}
+a{color:var(--brand);text-decoration-thickness:.08em;text-underline-offset:.17em}a:focus-visible{outline:3px solid #a55b0c;outline-offset:2px}
+p{max-width:78ch}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.25rem 0}
+.kicker{color:var(--brand);font-size:.85rem;font-weight:700;margin:0}
+ol.index{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));padding:0;gap:0 1.3rem}
+.index li{border-bottom:1px solid var(--line);min-width:0}
+.index a{display:block;padding:.54rem 0;text-decoration:none}.index strong{display:block}.index span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.17em}
+.result{border-top:1px solid var(--line);padding:1.1rem 0 .65rem;scroll-margin-top:.5rem}
+pre{font: .89rem/1.55 ui-monospace,'Cascadia Mono',Consolas,monospace;white-space:pre;overflow:auto;background:var(--pale);border-left:3px solid var(--brand);padding:.8rem 1rem;margin:1rem 0;tab-size:2}
+code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}p code{overflow-wrap:anywhere}
+.loc,.back{font-size:.9rem}.loc a{overflow-wrap:anywhere}.result:target{background:#f7faf9}
+#aliases pre{counter-reset:line}#aliases pre span{display:inline-block;min-width:100%;counter-increment:line}
+#aliases pre span::before{content:counter(line);color:#536960;padding-right:.9rem;min-width:3ch;display:inline-block;text-align:right}
+#aliases pre span:target{background:#ffe7ab;outline:2px solid #9a5707}
+@media(max-width:36rem){main{padding-top:1.2rem}.loc{line-height:1.8}nav{gap:.5rem 1.1rem}pre{font-size:.79rem}}
+@media print{nav,.back{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}main{max-width:none;padding:0}}
+</style></head><body><main><h1>How Many Delaunay Cells Does a Segment Cross for Random Sites on a Manifold?</h1><p>Open a result below to read its formal statement. The link below each statement title opens the source containing its proof. The seventeen named results are available through <a href="Crossings/Manuscript.lean">Crossings.Manuscript</a>.</p><p><a href="SCOPE.md">Sampling assumptions and external mathematical facts</a> · <a href="README.md">Build instructions</a></p><section id="results"><h2>Formal statements</h2><ol class="index"><li><a href="#result-generic_manifold_crossing_bound">Theorem 1.1. Generic manifold crossings</a></li>
+<li><a href="#result-volume_crossing_bound">Proposition 2.1. Crossings for sites sampled in a solid</a></li>
+<li><a href="#result-fixed_embedding_crossing_bound">Theorem 3.1. Regular queries on a fixed embedding</a></li>
+<li><a href="#result-local_window_count">Lemma 3.2. Counting cells in a query window</a></li>
+<li><a href="#result-support_power_comparison">Lemma 3.3. Comparing supporting sphere powers</a></li>
+<li><a href="#result-crossing_interface_bound">Proposition 4.1. Crossing a change of contacts</a></li>
+<li><a href="#result-axial_product_crossings">Proposition 5.1. An axial criterion for linear growth</a></li>
+<li><a href="#result-slice_window_bound">Lemma 5.2. Localizing vertices to an axial belt</a></li>
+<li><a href="#result-axial_spheroid_crossings">Corollary 5.3. Axial displacement on a prolate spheroid</a></li>
+<li><a href="#result-analytic_manifolds_linear_growth">Corollary 5.4. Analytic manifolds with linear growth</a></li>
+<li><a href="#result-triaxial_ellipsoid_bound">Proposition 5.5. An ellipsoid with a unique shortest axis</a></li>
+<li><a href="#result-analytic_curve_quartic_lower_bound">Theorem 6.1. A fourth-order contact on an analytic curve</a></li>
+<li><a href="#result-analytic_four_site_criterion">Proposition 6.2. The sphere through four sites</a></li>
+<li><a href="#result-contact_triangle_and_endpoints">Lemma 6.3. A contact triangle and two endpoint balls</a></li>
+<li><a href="#result-persistent_quartic_contact_family">Proposition 6.4. Fourth-order contact over a fixed interval</a></li>
+<li><a href="#result-smooth_curve_quartic_lower_bound">Corollary 6.5. The lower bound on one smooth curve</a></li>
+<li><a href="#result-analytic_link_quartic_lower_bound">Corollary 6.6. The lower bound on two analytic components</a></li>
+<li><a href="#result-segment_avoidance">Endpoint avoidance. Avoidance of sets of zero Hausdorff measure by almost every segment</a></li></ol></section><section class="result" id="result-generic_manifold_crossing_bound"><p class="kicker">Theorem 1.1</p><h3>Generic manifold crossings</h3><p><code>Crossings.Manuscript.generic_manifold_crossing_bound</code><br><a href="Crossings/SoCG/GEN.lean">Crossings/SoCG/GEN.lean</a>, lines 211 to 233.</p><pre><code>theorem theorem_1_1 {d δ : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    [ChartedSpace (Site δ) X] [IsManifold 𝓘(ℝ, Site δ) ∞ X]
+    (hδ : 1 ≤ δ) (hδd : δ &lt; d) (base : SmoothEmbedding δ d X) :
+    ∀ᶠ p in residual (SmoothEmbedding δ d X),
+      ∃ G : Set (Site d), IsOpen G ∧ G ⊆ interior (convexHull ℝ (range p.f)) ∧
+        μH[((d - 1 : ℕ) : ℝ)] (interior (convexHull ℝ (range p.f)) \ G) = 0 ∧
+        (∀ Q ⊆ G, IsCompact Q → ∀ m M : ℝ, 0 &lt; m → 0 &lt; M →
+          ∃ C &gt; (0:ℝ), ∃ N : ℕ, ∀ (rule : RegularTheorem.Selection (range p.f) d)
+            (μ : Measure (Site d)) [IsProbabilityMeasure μ],
+            SamplingLaw.OnSupport (range p.f) δ μ m M →
+            ∀ n ≥ N, ∀ a b : Site d, segment ℝ a b ⊆ Q →
+              RegularTheorem.expected rule μ n a b ≤
+                C * (1 + dist a b * (n:ℝ) ^ (1 / (δ:ℝ)))) ∧
+        ∀ᵐ q : Site d × Site d ∂(volume.prod volume),
+          q.1 ∈ interior (convexHull ℝ (range p.f)) →
+          q.2 ∈ interior (convexHull ℝ (range p.f)) →
+          segment ℝ q.1 q.2 ⊆ G ∧
+          ∀ m M : ℝ, 0 &lt; m → 0 &lt; M → ∃ C &gt; (0:ℝ), ∃ N : ℕ,
+            ∀ (rule : RegularTheorem.Selection (range p.f) d) (μ : Measure (Site d))
+              [IsProbabilityMeasure μ], SamplingLaw.OnSupport (range p.f) δ μ m M →
+            ∀ n ≥ N, ∀ a b : Site d, segment ℝ a b ⊆ segment ℝ q.1 q.2 →
+              RegularTheorem.expected rule μ n a b ≤
+                C * (1 + dist a b * (n:ℝ) ^ (1 / (δ:ℝ))) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-volume_crossing_bound"><p class="kicker">Proposition 2.1</p><h3>Crossings for sites sampled in a solid</h3><p><code>Crossings.Manuscript.volume_crossing_bound</code><br><a href="Crossings/SoCG/VOL.lean">Crossings/SoCG/VOL.lean</a>, lines 212 to 227.</p><pre><code>theorem proposition_A_1 {d : ℕ} (hd : 1 ≤ d) {K : Set (EuclideanSpace ℝ (Fin d))}
+    (hK : IsCompact K) (hconv : Convex ℝ K) (hint : (interior K).Nonempty)
+    {m₀ M₀ : ℝ} (hm₀ : 0 &lt; m₀) (hM₀ : 0 &lt; M₀) :
+    (∀ A &gt; (0:ℝ), ∃ C &gt; (0:ℝ),
+      ∀ (ν : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure ν], Density K ν m₀ M₀ →
+      ∀ rule : Selection K d, disjointInteriors rule →
+      ∀ n : ℕ, 1 ≤ n → ∀ a b : EuclideanSpace ℝ (Fin d), segment ℝ a b ⊆ K →
+      (∀ y ∈ segment ℝ a b, ∀ w ∈ frontier K, A * (n:ℝ) ^ (-(1/(d:ℝ))) ≤ dist y w) →
+      Integrable (fun ω =&gt; (VOL.count rule n a b ω : ℝ)) (Measure.pi fun _ : Fin n =&gt; ν) ∧
+      expected rule ν n a b ≤ 1 + C * dist a b * (n:ℝ) ^ (1/(d:ℝ))) ∧
+    (∀ Q : Set (EuclideanSpace ℝ (Fin d)), IsCompact Q → Q ⊆ interior K → ∃ C &gt; (0:ℝ),
+      ∀ (ν : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure ν], Density K ν m₀ M₀ →
+      ∀ rule : Selection K d, disjointInteriors rule →
+      ∀ n : ℕ, 1 ≤ n → ∀ a b : EuclideanSpace ℝ (Fin d), segment ℝ a b ⊆ Q →
+      Integrable (fun ω =&gt; (VOL.count rule n a b ω : ℝ)) (Measure.pi fun _ : Fin n =&gt; ν) ∧
+      expected rule ν n a b ≤ 1 + C * dist a b * (n:ℝ) ^ (1/(d:ℝ))) :=</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-fixed_embedding_crossing_bound"><p class="kicker">Theorem 3.1</p><h3>Regular queries on a fixed embedding</h3><p><code>Crossings.Manuscript.fixed_embedding_crossing_bound</code><br><a href="Crossings/SoCG/REG.lean">Crossings/SoCG/REG.lean</a>, lines 256 to 282.</p><pre><code>theorem theorem_B_2 {d δ : ℕ} {ι : Type*} {V : Set (EuclideanSpace ℝ (Fin d))}
+    (atlas : RegularManifold.EmbeddedAtlas (EuclideanSpace ℝ (Fin δ)) V ι) (hV : IsCompact V)
+    (hne : V.Nonempty) (hd : 2 ≤ d) (hδ : 1 ≤ δ) {m M : ℝ} (hm : 0 &lt; m) (hM : 0 &lt; M) :
+    (∀ Q ⊆ RegularManifold.regular atlas, IsCompact Q →
+      ∃ C &gt; (0 : ℝ), ∃ N : ℕ, ∀ (rule : RegularTheorem.Selection V d)
+        (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ],
+        SamplingLaw.OnSupport V δ μ m M → ∀ n ≥ N, ∀ a b, segment ℝ a b ⊆ Q →
+          Integrable (fun ω =&gt; ((SegmentCount.hits (rule.cells n ω)
+              (fun s =&gt; interior (WindowWalk.simplex s)) (segment ℝ a b)).card : ℝ))
+              (Measure.pi fun _ : Fin n =&gt; μ) ∧
+          (∫ ω, ((SegmentCount.hits (rule.cells n ω)
+              (fun s =&gt; interior (WindowWalk.simplex s)) (segment ℝ a b)).card : ℝ)
+              ∂(Measure.pi fun _ : Fin n =&gt; μ)) ≤
+            C * (1 + dist a b * (n : ℝ) ^ (1 / (δ : ℝ)))) ∧
+    (μH[((d : ℝ) - 1)] (interior (convexHull ℝ V) \ RegularManifold.regular atlas) = 0 →
+      ∀ᵐ p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ∂(volume.prod volume),
+        p.1 ∈ interior (convexHull ℝ V) → p.2 ∈ interior (convexHull ℝ V) →
+        ∃ C &gt; (0 : ℝ), ∃ N : ℕ, ∀ (rule : RegularTheorem.Selection V d)
+          (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ],
+          SamplingLaw.OnSupport V δ μ m M → ∀ n ≥ N,
+            Integrable (fun ω =&gt; ((SegmentCount.hits (rule.cells n ω)
+                (fun s =&gt; interior (WindowWalk.simplex s)) (segment ℝ p.1 p.2)).card : ℝ))
+                (Measure.pi fun _ : Fin n =&gt; μ) ∧
+            (∫ ω, ((SegmentCount.hits (rule.cells n ω)
+                (fun s =&gt; interior (WindowWalk.simplex s)) (segment ℝ p.1 p.2)).card : ℝ)
+                ∂(Measure.pi fun _ : Fin n =&gt; μ)) ≤
+              C * (1 + dist p.1 p.2 * (n : ℝ) ^ (1 / (δ : ℝ)))) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-axial_spheroid_crossings"><p class="kicker">Corollary 5.3</p><h3>Axial displacement on a prolate spheroid</h3><p><code>Crossings.Manuscript.axial_spheroid_crossings</code><br><a href="Crossings/SoCG/ELL.lean">Crossings/SoCG/ELL.lean</a>, lines 299 to 301.</p><pre><code>theorem corollary_D_3 (k : ℕ) {κ : ℝ} (hκ : 0 &lt; κ) (hκ1 : κ &lt; 1) :
+    ∃ c &gt; (0:ℝ), ∃ C &gt; (0:ℝ), ∃ n₀ : ℕ, ∀ (a R : ℝ), 0 &lt; a → a &lt; R →
+      let E : Set (EuclideanSpace ℝ (Fin (k+2))) :=</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-analytic_manifolds_linear_growth"><p class="kicker">Corollary 5.4</p><h3>Analytic manifolds with linear growth</h3><p><code>Crossings.Manuscript.analytic_manifolds_linear_growth</code><br><a href="Crossings/SoCG/PROD.lean">Crossings/SoCG/PROD.lean</a>, lines 572 to 573.</p><pre><code>theorem corollary_D_2 (d δ : ℕ) (hd : 3 ≤ d + 1) (hδ : 2 ≤ δ) (hδd : δ ≤ d) :
+    ∃ V : Set (Site (d+1)), PROD.D2Witness d δ V := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-triaxial_ellipsoid_bound"><p class="kicker">Proposition 5.5</p><h3>An ellipsoid with a unique shortest axis</h3><p><code>Crossings.Manuscript.triaxial_ellipsoid_bound</code><br><a href="Crossings/SoCG/ELL.lean">Crossings/SoCG/ELL.lean</a>, lines 341 to 359.</p><pre><code>theorem proposition_D_4 {k : ℕ} (hk : 0 &lt; k) (a : Fin (k+1) → ℝ) (ha : ∀ i, 0 &lt; a i)
+    (hs : ∀ i : Fin k, a 0 &lt; a i.succ)
+    {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [MeasurableSpace F] [BorelSpace F]
+    (T : EuclideanSpace ℝ (Fin (k+1)) ≃ᵃⁱ[ℝ] F) :
+    let K : Set F := T &#x27;&#x27; {p | ∑ i, (p i / a i) ^ 2 ≤ 1}
+    let S : Set F := T &#x27;&#x27; {p | ∑ i, (p i / a i) ^ 2 = 1}
+    let μ : Measure F := (ChartMass.normalizedIntrinsic S k).map Subtype.val
+    frontier K = S ∧ IsProbabilityMeasure μ ∧
+    interior K ⊆ RegularManifold.regular
+      (RigidRegular.movedAtlas T (EllipsoidAtlas.atlas a ha)) ∧
+    ∀ Q ⊆ interior K, IsCompact Q →
+      ∃ C &gt; (0:ℝ), ∃ N : ℕ, ∀ (rule : RegularTheorem.Selection S (k+1)) (n : ℕ), N ≤ n →
+        ∀ u v : F, segment ℝ u v ⊆ Q →
+          Integrable (fun ω =&gt; ((hits (rule.cells n ω) (fun s =&gt; interior (simplex s))
+            (segment ℝ u v)).card : ℝ)) (sampleLaw μ n) ∧
+          RegularTheorem.expected rule μ n u v ≤ C * (1 + dist u v * (n:ℝ) ^ (1 / (k:ℝ))) ∧
+          ((∃ t : ℝ, v - u = t • T.linearIsometryEquiv (EuclideanSpace.single 0 1)) →
+            RegularTheorem.expected rule μ n u v ≤ C) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-analytic_curve_quartic_lower_bound"><p class="kicker">Theorem 6.1</p><h3>A fourth-order contact on an analytic curve</h3><p><code>Crossings.Manuscript.analytic_curve_quartic_lower_bound</code><br><a href="Crossings/SoCG/QRT.lean">Crossings/SoCG/QRT.lean</a>, lines 101 to 141.</p><pre><code>theorem theorem_F_1 {ε : ℝ} (hε : 0 &lt; ε) (hε&#x27; : ε &lt; 1/3) :
+    ∃ L : SmoothCircleLength.Loop,
+      AnalyticOnNhd ℝ L.curve univ ∧ range L.curve = L.Γ ∧ IsConnected L.Γ ∧
+      (∀ j : Fin 3, AnalyticPolarHarmonics.FiniteExpansion (fun u =&gt; L.curve u j)) ∧
+      L.sampling L.Γᶜ = 0 ∧
+      (∀ S : Set ℝ, MeasurableSet S → S ⊆ SmoothCircleLength.periodSet →
+        L.sampling.real (L.curve &#x27;&#x27; S) = (∫ x in S, ‖deriv L.curve x‖) / L.length) ∧
+      (∀ᵐ ξ ∂Measure.infinitePi (fun _ : ℕ =&gt; L.sampling), ∀ n : ℕ,
+        (∀ e : Fin 4 ↪ Fin n, AffineIndependent ℝ (fun j =&gt; ξ (e j))) ∧
+        ∀ e : Fin 5 ↪ Fin n, ¬ ∃ o : Space, ∃ r : ℝ, ∀ j, ξ (e j) ∈ sphere o r) ∧
+      (∃ M : ℕ, 2 &lt; ε * ((M-1:ℕ):ℝ) ∧ ∃ γ : Fin 3 → ℝ → Space, ∃ θ : Fin 3 → ℝ → ℝ,
+        (∀ i, ContDiff ℝ ∞ (γ i)) ∧ AnalyticBandJets.Matches M γ ∧
+        (∀ i, L.curve ∘ θ i =ᶠ[𝓝 (0:ℝ)] γ i) ∧
+        ∀ x ∈ range L.curve, (∀ i, x ≠ γ i 0) → 0 &lt; HelicalContact.power 0 x) ∧
+      ∃ cm cp : Space, ∃ ρ &gt; (0:ℝ),
+        closure (ball cm ρ) ⊆ interior (convexHull ℝ L.Γ) ∧
+        closure (ball cp ρ) ⊆ interior (convexHull ℝ L.Γ) ∧
+        Disjoint (closure (ball cm ρ)) (closure (ball cp ρ)) ∧
+        ∃ c &gt; (0:ℝ), ∃ c₁ &gt; (0:ℝ), ∃ n₀ : ℕ,
+          (∀ n ≥ n₀, ∃ E : Set (ℕ → Space), MeasurableSet E ∧
+            1 - exp (-c₁ * (n:ℝ)^(1/3:ℝ)) ≤
+              (Measure.infinitePi (fun _ : ℕ =&gt; L.sampling)).real E ∧
+            ∀ ξ ∈ E, ∃ T : Finset (Finset (Fin n)), c * (n:ℝ)^(4/3-ε) ≤ (T.card:ℝ) ∧
+              ∀ I ∈ T, QRT.CrossedDelaunayTetrahedron (fun i : Fin n =&gt; ξ i)
+                (ball cm ρ) (ball cp ρ) I) ∧
+          (∀ᵐ ξ ∂Measure.infinitePi (fun _ : ℕ =&gt; L.sampling), ∀ᶠ n in atTop,
+            ∃ T : Finset (Finset (Fin n)), c * (n:ℝ)^(4/3-ε) ≤ (T.card:ℝ) ∧
+              ∀ I ∈ T, QRT.CrossedDelaunayTetrahedron (fun i : Fin n =&gt; ξ i)
+                (ball cm ρ) (ball cp ρ) I) ∧
+          (∀ rule : RegularTheorem.Selection L.Γ 3,
+            (∀ᶠ n : ℕ in atTop, ∀ᵐ y ∂Occupancy.sampleLaw L.sampling n,
+              (interior (convexHull ℝ (range y))).Nonempty →
+              ∀ q ∈ convexHull ℝ (range y), ∃ T ∈ rule.cells n y, q ∈ WindowWalk.simplex T) →
+            ∀ a ∈ ball cm ρ, ∀ b ∈ ball cp ρ,
+              (c : EReal) ≤ liminf (fun n : ℕ =&gt;
+                ((RegularTheorem.expected rule L.sampling n a b / (n:ℝ)^(4/3-ε) : ℝ) : EReal))
+                atTop) ∧
+          (∀ a ∈ ball cm ρ, ∀ b ∈ ball cp ρ,
+              (c : EReal) ≤ liminf (fun n : ℕ =&gt;
+                (((∫ y, ((CurveStrictCrossings.cells y a b).card : ℝ)
+                    ∂Occupancy.sampleLaw L.sampling n) / (n:ℝ)^(4/3-ε) : ℝ) : EReal)) atTop) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-smooth_curve_quartic_lower_bound"><p class="kicker">Corollary 6.5</p><h3>The lower bound on one smooth curve</h3><p><code>Crossings.Manuscript.smooth_curve_quartic_lower_bound</code><br><a href="Crossings/SoCG/EXA.lean">Crossings/SoCG/EXA.lean</a>, lines 541 to 553.</p><pre><code>theorem corollary_F_2 :
+    ∃ L : SmoothCircleLength.Loop,
+      range L.curve = L.Γ ∧ IsConnected L.Γ ∧ L.sampling L.Γᶜ = 0 ∧
+      (∀ S : Set ℝ, MeasurableSet S → S ⊆ SmoothCircleLength.periodSet →
+        L.sampling.real (L.curve &#x27;&#x27; S) = (∫ x in S, ‖deriv L.curve x‖) / L.length) ∧
+      (∃ T &gt; (0:ℝ), ∀ t ∈ Icc (0:ℝ) T, Disjoint (ball (HelicalContact.center t) 2) L.Γ ∧
+        sphere (HelicalContact.center t) 2 ∩ L.Γ =
+          range (fun i : Fin 3 =&gt; HelicalAngularCharts.helix i t)) ∧
+      ∃ cm cp : Space, ∃ ρ &gt; (0:ℝ),
+        closure (ball cm ρ) ⊆ interior (convexHull ℝ L.Γ) ∧
+        closure (ball cp ρ) ⊆ interior (convexHull ℝ L.Γ) ∧
+        Disjoint (closure (ball cm ρ)) (closure (ball cp ρ)) ∧
+        EXA.CountConclusion L.Γ L.sampling (ball cm ρ) (ball cp ρ) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-analytic_link_quartic_lower_bound"><p class="kicker">Corollary 6.6</p><h3>The lower bound on two analytic components</h3><p><code>Crossings.Manuscript.analytic_link_quartic_lower_bound</code><br><a href="Crossings/SoCG/EXA.lean">Crossings/SoCG/EXA.lean</a>, lines 559 to 581.</p><pre><code>theorem corollary_F_3 :
+    ∃ γ : Bool → ℝ → Space, ∃ per : ∀ i, Function.Periodic (γ i) (2 * π),
+      (∀ i, Topology.IsClosedEmbedding ((per i).lift : Real.Angle → Space)) ∧
+      (∀ i u, AnalyticAt ℝ (γ i) u ∧ deriv (γ i) u ≠ 0) ∧
+      Disjoint (range (γ true)) (range (γ false)) ∧
+      ∃ μ : Measure Space, ∃ _ : IsProbabilityMeasure μ,
+        μ (range (γ true) ∪ range (γ false))ᶜ = 0 ∧
+        (∃ a : ℝ,
+          (∀ i (S : Set ℝ), MeasurableSet S → S ⊆ Ico a (a + 2 * π) →
+            μ (γ i &#x27;&#x27; S) = ENNReal.ofReal ((∫ x in S, ‖deriv (γ i) x‖) /
+              ((∫ x in Ico a (a + 2 * π), ‖deriv (γ true) x‖) +
+                (∫ x in Ico a (a + 2 * π), ‖deriv (γ false) x‖)))) ∧
+          ∀ i, μ (range (γ i)) = ENNReal.ofReal ((∫ x in Ico a (a + 2 * π), ‖deriv (γ i) x‖) /
+              ((∫ x in Ico a (a + 2 * π), ‖deriv (γ true) x‖) +
+                (∫ x in Ico a (a + 2 * π), ‖deriv (γ false) x‖)))) ∧
+        (∀ n, ∀ᵐ y ∂Occupancy.sampleLaw μ n,
+          (∀ e : Fin 4 ↪ Fin n, AffineIndependent ℝ (y ∘ e)) ∧
+          ∀ e : Fin 5 ↪ Fin n, ¬ ∃ o : Space, ∃ r : ℝ, ∀ j, y (e j) ∈ sphere o r) ∧
+        ∃ cm cp : Space, ∃ ρ &gt; (0:ℝ),
+          closure (ball cm ρ) ⊆ interior (convexHull ℝ (range (γ true) ∪ range (γ false))) ∧
+          closure (ball cp ρ) ⊆ interior (convexHull ℝ (range (γ true) ∪ range (γ false))) ∧
+          Disjoint (closure (ball cm ρ)) (closure (ball cp ρ)) ∧
+          EXA.CountConclusion (range (γ true) ∪ range (γ false)) μ (ball cm ρ) (ball cp ρ) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-local_window_count"><p class="kicker">Lemma 3.2</p><h3>Counting cells in a query window</h3><p><code>Crossings.Manuscript.local_window_count</code><br><a href="Crossings/SoCG/REG.lean">Crossings/SoCG/REG.lean</a>, lines 220 to 236.</p><pre><code>theorem lemma_B_1 (d J : ℕ) {a A v₀ : ℝ} (ha : 0 &lt; a) (hA : 0 &lt; A) (hv₀ : 0 &lt; v₀) :
+    ∃ C : ℝ, ∀ (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ] (n : ℕ),
+      1 ≤ n → ∀ (T : (Fin n → EuclideanSpace ℝ (Fin d)) →
+          Finset (Finset (EuclideanSpace ℝ (Fin d)))) (Dn : Set (EuclideanSpace ℝ (Fin d))),
+      (∀ x, ∀ c ∈ T x, c.card = d + 1 ∧ ∀ p ∈ c, ∃ i, x i = p) →
+      Measurable (fun x =&gt; ((SegmentCount.hits (T x) WindowWalk.simplex Dn).card : ℝ)) →
+      (∀ v : ℝ, 1 / (n : ℝ) ≤ v → v ≤ v₀ →
+        ∃ j ≤ J, ∃ (P : Fin j → Set (EuclideanSpace ℝ (Fin d)))
+          (R : Set (EuclideanSpace ℝ (Fin d))),
+          (∀ i, MeasurableSet (P i) ∧ a * v ≤ μ.real (P i)) ∧ MeasurableSet R ∧
+          μ.real R ≤ A * v ∧
+          ∀ x : Fin n → EuclideanSpace ℝ (Fin d), (∀ i, ∃ k, x k ∈ P i) →
+            ∀ c ∈ SegmentCount.hits (T x) WindowWalk.simplex Dn, ∀ p ∈ c, p ∈ R) →
+      Integrable (fun x =&gt; ((SegmentCount.hits (T x) WindowWalk.simplex Dn).card : ℝ))
+          (Measure.pi fun _ : Fin n =&gt; μ) ∧
+        (∫ x, ((SegmentCount.hits (T x) WindowWalk.simplex Dn).card : ℝ)
+          ∂(Measure.pi fun _ : Fin n =&gt; μ)) ≤ C := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-support_power_comparison"><p class="kicker">Lemma 3.3</p><h3>Comparing supporting sphere powers</h3><p><code>Crossings.Manuscript.support_power_comparison</code><br><a href="Crossings/SoCG/REG.lean">Crossings/SoCG/REG.lean</a>, lines 318 to 341.</p><pre><code>theorem lemma_B_3 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {S : Set E} {H : E → ℝ} {φ : SupportSlopes.Plane E} (hφ : SupportSlopes.IsSupport S H φ)
+    {x₀ : E} (hx₀ : x₀ ∈ SupportSlopes.cell S H φ) {M : ℝ} (hM : 0 ≤ M) :
+    (∀ ℓ : SupportSlopes.Plane E, SupportSlopes.IsSupport S H ℓ →
+      ∀ p ∈ (SupportSlopes.cell S H φ).extremePoints ℝ, ∀ t : ℝ, 0 &lt; t → t ≤ 1 →
+        SupportSlopes.lowerHeight S H (x₀ + t • (p - x₀)) ≤ ℓ.eval (x₀ + t • (p - x₀)) + M →
+        SupportSlopes.gap H ℓ p ≤ M / t) ∧
+    (∀ r : ℝ, 0 &lt; r → closedBall x₀ r ⊆ convexHull ℝ S →
+      ∀ ℓ : SupportSlopes.Plane E, SupportSlopes.IsSupport S H ℓ →
+        (∀ x ∈ closedBall x₀ r, SupportSlopes.lowerHeight S H x ≤ ℓ.eval x + M) →
+        (∀ z : E, ‖fderiv ℝ (fun x =&gt; φ.eval x - ℓ.eval x) z‖ ≤ M / r) ∧
+        ∀ p ∈ (SupportSlopes.cell S H φ).extremePoints ℝ, ∀ x ∈ S,
+          SupportSlopes.gap H ℓ p ≤ SupportSlopes.gap H ℓ x + M / r * ‖p - x‖) ∧
+    (∀ r : ℝ, 0 &lt; r → closedBall x₀ r ⊆ convexHull ℝ S →
+      ∀ ℓm ℓp : SupportSlopes.Plane E, SupportSlopes.IsSupport S H ℓm →
+        SupportSlopes.IsSupport S H ℓp →
+        (∀ x ∈ closedBall x₀ r, SupportSlopes.lowerHeight S H x ≤ max (ℓm.eval x) (ℓp.eval x) + M) →
+        ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧
+          SupportSlopes.IsSupport S H (SupportSlopes.combination a b ℓm ℓp) ∧
+          (∀ z : E, ‖fderiv ℝ (fun x =&gt; φ.eval x -
+            (SupportSlopes.combination a b ℓm ℓp).eval x) z‖ ≤ M / r) ∧
+          ∀ p ∈ (SupportSlopes.cell S H φ).extremePoints ℝ, ∀ x ∈ S,
+            SupportSlopes.gap H (SupportSlopes.combination a b ℓm ℓp) p ≤
+              SupportSlopes.gap H (SupportSlopes.combination a b ℓm ℓp) x + M / r * ‖p - x‖) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-crossing_interface_bound"><p class="kicker">Proposition 4.1</p><h3>Crossing a change of contacts</h3><p><code>Crossings.Manuscript.crossing_interface_bound</code><br><a href="Crossings/SoCG/REG.lean">Crossings/SoCG/REG.lean</a>, lines 358 to 392.</p><pre><code>theorem proposition_C_1 {δ j d : ℕ} {ι : Type*} {V : Set (EuclideanSpace ℝ (Fin d))}
+    (hδ : 1 ≤ δ) (hj : 1 ≤ j) (hd : d = j * (δ + 1))
+    (atlas : RegularManifold.EmbeddedAtlas (EuclideanSpace ℝ (Fin δ)) V ι) (hV : IsCompact V)
+    {q₀ : EuclideanSpace ℝ (Fin d)} (F : Finset (EuclideanSpace ℝ (Fin d)))
+    {c₀ : EuclideanSpace ℝ (Fin d)} {r₀ : ℝ}
+    (hB₀ : (q₀, c₀, r₀) ∈ SupportFamily.family V univ) (hF₀ : (F : Set _) ⊆ V ∩ sphere c₀ r₀)
+    (hrep : RegularContacts.MinimalRep q₀ F) (hcard : F.card = j)
+    (hord : ∀ c r, (q₀, c, r) ∈ SupportFamily.family V univ →
+      ∀ p : V, (p : EuclideanSpace ℝ (Fin d)) ∈ sphere c r →
+        OrdinaryLocus.Ordinary atlas.chart (c, r) p)
+    (hW : Module.finrank ℝ
+      (RegularContacts.contactSpan (RegularManifold.tangent V) (F : Set _)) = d - 1)
+    {cL cR : EuclideanSpace ℝ (Fin d)} (hne : cL ≠ cR)
+    (hcentres : {c | ∃ r, (q₀, c, r) ∈ SupportFamily.family V univ} = segment ℝ cL cR)
+    (pL pR : V) (hpL : (pL : EuclideanSpace ℝ (Fin d)) ∉ F)
+    (hpR : (pR : EuclideanSpace ℝ (Fin d)) ∉ F)
+    (hextraL : ∀ r, (q₀, cL, r) ∈ SupportFamily.family V univ →
+      (pL : EuclideanSpace ℝ (Fin d)) ∈ sphere cL r ∧
+        ∀ p ∈ V ∩ sphere cL r, p ∉ F → p = (pL : EuclideanSpace ℝ (Fin d)))
+    (hextraR : ∀ r, (q₀, cR, r) ∈ SupportFamily.family V univ →
+      (pR : EuclideanSpace ℝ (Fin d)) ∈ sphere cR r ∧
+        ∀ p ∈ V ∩ sphere cR r, p ∉ F → p = (pR : EuclideanSpace ℝ (Fin d)))
+    (hsides : ∃ f : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] ℝ,
+      RegularContacts.contactSpan (RegularManifold.tangent V) (F : Set _) ≤ LinearMap.ker f ∧
+      f ((pL : EuclideanSpace ℝ (Fin d)) - q₀) &lt; 0 ∧ 0 &lt; f ((pR : EuclideanSpace ℝ (Fin d)) - q₀)) :
+    ∃ U : Set (EuclideanSpace ℝ (Fin d)), IsOpen U ∧ q₀ ∈ U ∧ U ⊆ interior (convexHull ℝ V) ∧
+      ∀ m M : ℝ, 0 &lt; m → 0 &lt; M → ∃ b &gt; (0 : ℝ), ∃ C &gt; (0 : ℝ), ∃ n₀ : ℕ,
+        ∀ (rule : RegularTheorem.Selection V d) (μ : Measure (EuclideanSpace ℝ (Fin d)))
+          [IsProbabilityMeasure μ], SamplingLaw.OnSupport V δ μ m M → ∀ n ≥ n₀, ∀ y ∈ U,
+          Integrable (fun ω =&gt; ((SegmentCount.hits (rule.cells n ω) WindowWalk.simplex
+              (closedBall y (b / (n : ℝ) ^ (1 / (δ : ℝ))))).card : ℝ))
+              (Measure.pi fun _ : Fin n =&gt; μ) ∧
+          (∫ ω, ((SegmentCount.hits (rule.cells n ω) WindowWalk.simplex
+              (closedBall y (b / (n : ℝ) ^ (1 / (δ : ℝ))))).card : ℝ)
+              ∂(Measure.pi fun _ : Fin n =&gt; μ)) ≤ C := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-axial_product_crossings"><p class="kicker">Proposition 5.1</p><h3>An axial criterion for linear growth</h3><p><code>Crossings.Manuscript.axial_product_crossings</code><br><a href="Crossings/SoCG/PROD.lean">Crossings/SoCG/PROD.lean</a>, lines 530 to 557.</p><pre><code>theorem proposition_D_1 {d k : ℕ} {ι : Type*} {V Q : Set (Site (d+1))} [Nonempty V]
+    (atlas : EmbeddedAtlas (Site (k+1)) V ι) (Vcompact : IsCompact V)
+    {l r : ℝ} (rangeV : ∀ p ∈ V, axis p ∈ Icc l r)
+    (submersion : ∀ p : V, axis (p : Site (d+1)) ∈ Ioo l r →
+      ∃ u ∈ tangent V (p : Site (d+1)), axis u ≠ 0)
+    (fills : ∀ v ∈ Ioo l r,
+      convexHull ℝ {p ∈ V | axis p = v} = convexHull ℝ V ∩ {p | axis p = v})
+    (Qcompact : IsCompact Q) (inside : Q ⊆ interior (convexHull ℝ V))
+    {I : Set ℝ} (openI : IsOpen I) (levels : I ⊆ Ioo l r) (QI : (axis (d := d)) &#x27;&#x27; Q ⊆ I)
+    {m M lamLo lamHi : ℝ} (hm : 0 &lt; m) (lo : 0 &lt; lamLo) (hi : 0 &lt; lamHi) :
+    ∃ c &gt; (0 : ℝ), ∃ C &gt; (0 : ℝ), ∃ n₀ : ℕ,
+      ∀ h : ℝ → ℝ, ContDiffOn ℝ 2 h (Icc l r) →
+      (∀ z ∈ Icc l r, m ≤ iteratedDerivWithin 2 h (Icc l r) z ∧
+        iteratedDerivWithin 2 h (Icc l r) z ≤ M) →
+      ∀ (ν : Measure V) [IsProbabilityMeasure ν],
+      (∀ A : Set V, MeasurableSet A → (∀ p ∈ A, axis (p : Site (d+1)) ∈ I) →
+        lamLo * ((μH[((k+1 : ℕ) : ℝ)] : Measure V).real A /
+          (μH[((k+1 : ℕ) : ℝ)] : Measure V).real univ) ≤ ν.real A ∧
+        ν.real A ≤ lamHi * ((μH[((k+1 : ℕ) : ℝ)] : Measure V).real A /
+          (μH[((k+1 : ℕ) : ℝ)] : Measure V).real univ)) →
+      ∀ (rule : Selection V (fun p =&gt; h (axis p)) (d+1)) (n : ℕ), n₀ ≤ n →
+      ∀ a b : Site (d+1), segment ℝ a b ⊆ Q →
+        (∫ ω, ((hits (rule.cells n ω) (fun i =&gt; interior (region ω i)) (segment ℝ a b)).card : ℝ)
+            ∂sampleLaw ν n) ≤ C * (1 + n * |axis b - axis a|) ∧
+        (HyperplaneNull (ν.map ((↑) : V → Site (d+1))) → CoversHull rule n →
+          c * (1 + n * |axis b - axis a|) ≤
+            ∫ ω, ((hits (rule.cells n ω) (fun i =&gt; interior (region ω i)) (segment ℝ a b)).card : ℝ)
+              ∂sampleLaw ν n) := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-slice_window_bound"><p class="kicker">Lemma 5.2</p><h3>Localizing vertices to an axial belt</h3><p><code>Crossings.Manuscript.slice_window_bound</code><br><a href="Crossings/SoCG/PROD.lean">Crossings/SoCG/PROD.lean</a>, lines 487 to 517.</p><pre><code>theorem lemma_E_1 {d k : ℕ} {ι : Type*} {V Q : Set (Site (d+1))} [Nonempty V]
+    (atlas : EmbeddedAtlas (Site (k+1)) V ι) (Vcompact : IsCompact V)
+    {l r : ℝ} (rangeV : ∀ p ∈ V, axis p ∈ Icc l r)
+    (submersion : ∀ p : V, axis (p : Site (d+1)) ∈ Ioo l r →
+      ∃ u ∈ tangent V (p : Site (d+1)), axis u ≠ 0)
+    (fills : ∀ v ∈ Ioo l r,
+      convexHull ℝ {p ∈ V | axis p = v} = convexHull ℝ V ∩ {p | axis p = v})
+    (Qcompact : IsCompact Q) (inside : Q ⊆ interior (convexHull ℝ V))
+    {I : Set ℝ} (openI : IsOpen I) (levels : I ⊆ Ioo l r) (QI : (axis (d := d)) &#x27;&#x27; Q ⊆ I)
+    {m M lamLo lamHi : ℝ} (hm : 0 &lt; m) (lo : 0 &lt; lamLo) (hi : 0 &lt; lamHi) :
+    ∃ ρ &gt; (0 : ℝ), ∃ D &gt; (0 : ℝ), ∃ t₀ &gt; (0 : ℝ), ∃ c &gt; (0 : ℝ), ∃ C &gt; (0 : ℝ), ∃ J : ℕ,
+      ∀ h : ℝ → ℝ, ContDiffOn ℝ 2 h (Icc l r) →
+      (∀ z ∈ Icc l r, m ≤ iteratedDerivWithin 2 h (Icc l r) z ∧
+        iteratedDerivWithin 2 h (Icc l r) z ≤ M) →
+      ∀ ν : Measure V, (∀ A : Set V, MeasurableSet A → (∀ p ∈ A, axis (p : Site (d+1)) ∈ I) →
+        lamLo * ((μH[((k+1 : ℕ) : ℝ)] : Measure V).real A /
+          (μH[((k+1 : ℕ) : ℝ)] : Measure V).real univ) ≤ ν.real A ∧
+        ν.real A ≤ lamHi * ((μH[((k+1 : ℕ) : ℝ)] : Measure V).real A /
+          (μH[((k+1 : ℕ) : ℝ)] : Measure V).real univ)) →
+      ∀ q ∈ Q, ∀ t : ℝ, 0 &lt; t → t ≤ t₀ →
+        ∃ P : Finset (Set V), P.card ≤ J ∧
+          (∀ A ∈ P, MeasurableSet A ∧ c * t ≤ ν.real A ∧ ∀ p ∈ A, axis (p : Site (d+1)) ∈ I) ∧
+          (∀ S : Set (Site (d+1)), S.Finite → S ⊆ V → (∀ A ∈ P, ∃ p ∈ A, (p : Site (d+1)) ∈ S) →
+            {p | |axis p - axis q| ≤ ρ * t ∧ ‖transverse p - transverse q‖ ≤ ρ} ⊆
+              interior (convexHull ℝ S) ∧
+            ∀ φ : Plane (Site (d+1)), IsSupport S (fun p =&gt; h (axis p)) φ →
+              (cell S (fun p =&gt; h (axis p)) φ ∩
+                {p | |axis p - axis q| ≤ ρ * t ∧ ‖transverse p - transverse q‖ ≤ ρ}).Nonempty →
+              ∀ p ∈ contacts S (fun p =&gt; h (axis p)) φ, |axis p - axis q| ≤ D * t) ∧
+          (∀ p : V, |axis (p : Site (d+1)) - axis q| ≤ D * t → axis (p : Site (d+1)) ∈ I) ∧
+          ν.real {p : V | |axis (p : Site (d+1)) - axis q| ≤ D * t} ≤ C * t := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-analytic_four_site_criterion"><p class="kicker">Proposition 6.2</p><h3>The sphere through four sites</h3><p><code>Crossings.Manuscript.analytic_four_site_criterion</code><br><a href="Crossings/SoCG/QRT.lean">Crossings/SoCG/QRT.lean</a>, lines 166 to 184.</p><pre><code>theorem proposition_G_1 (c : ℝ → Space) (analytic : AnalyticOnNhd ℝ c univ)
+    (regular : ∀ t, deriv c t ≠ 0) (per : Function.Periodic c (2*π))
+    (embedded : Topology.IsClosedEmbedding (per.lift : Real.Angle → Space))
+    (γ : Fin 3 → ℝ → Space) (θ : Fin 3 → ℝ → ℝ) (smooth : ∀ i, ContDiff ℝ ∞ (γ i))
+    {M : ℕ} (jets : AnalyticBandJets.Matches M γ)
+    (germs : ∀ i, c ∘ θ i =ᶠ[𝓝 (0:ℝ)] γ i)
+    (outside : ∀ x ∈ range c, (∀ i, x ≠ γ i 0) → 0 &lt; HelicalContact.power 0 x)
+    {ε : ℝ} (hε : 0 &lt; ε) (hε&#x27; : ε &lt; 1/3) (hM : 2 &lt; ε * ((M-1:ℕ):ℝ)) :
+    ∃ C &gt; (0:ℝ), ∃ n₀ : ℕ, ∀ n ≥ n₀,
+      ∀ t ∈ Icc (0:ℝ) ((n:ℝ)^(-ε)/2), ∀ e ∈ Icc (1:ℝ) 2,
+      ∀ f ∈ Icc (t + (1/(n:ℝ))^(2/3:ℝ)) (t + 2*(1/(n:ℝ))^(2/3:ℝ)),
+      ∀ g ∈ Icc (t + (1/(n:ℝ))^(2/3:ℝ)) (t + 2*(1/(n:ℝ))^(2/3:ℝ)), f &lt; g →
+        ∃ o : Space, ∃ R &gt; (0:ℝ),
+          γ 1 t ∈ sphere o R ∧ γ 2 (t + e*(1/(n:ℝ))) ∈ sphere o R ∧
+          γ 0 f ∈ sphere o R ∧ γ 0 g ∈ sphere o R ∧
+          range c ∩ ball o R ⊆ γ 0 &#x27;&#x27; Ioo f g ∪
+            (γ 1 &#x27;&#x27; {u | |u - t| ≤ C*(1/(n:ℝ))} ∪
+              γ 2 &#x27;&#x27; {u | |u - (t + e*(1/(n:ℝ)))| ≤ C*(1/(n:ℝ))}) ∧
+          AffineIndependent ℝ ![γ 1 t, γ 2 (t + e*(1/(n:ℝ))), γ 0 f, γ 0 g] := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-contact_triangle_and_endpoints"><p class="kicker">Lemma 6.3</p><h3>A contact triangle and two endpoint balls</h3><p><code>Crossings.Manuscript.contact_triangle_and_endpoints</code><br><a href="Crossings/SoCG/EXA.lean">Crossings/SoCG/EXA.lean</a>, lines 593 to 607.</p><pre><code>theorem lemma_H_1 {Γ : Set Space} {T₀ η : ℝ} {b rp rm c : ℝ → Space} {ρ : ℝ → ℝ}
+    {aB ap am : ℝ × ℝ → ℝ} (H : EXA.PrintedHyp Γ T₀ η b rp rm c ρ aB ap am) :
+    (∀ t ∈ Icc 0 T₀,
+      (∃ q : Space, CircleGeometry.CurvatureCentre (deriv b t) (deriv (deriv b) t) q ∧
+        (∀ q&#x27;, CircleGeometry.CurvatureCentre (deriv b t) (deriv (deriv b) t) q&#x27; → q&#x27; = q) ∧
+        0 &lt; ‖q‖ ∧
+        CircleGeometry.OnOsculatingCircle (deriv b t) (deriv (deriv b) t) q 0 ∧
+        CircleGeometry.OnOsculatingCircle (deriv b t) (deriv (deriv b) t) q (rp t - b t) ∧
+        CircleGeometry.OnOsculatingCircle (deriv b t) (deriv (deriv b) t) q (rm t - b t)) ∧
+      intrinsicInterior ℝ (convexHull ℝ ({b t, rp t, rm t} : Set Space)) ⊆
+        interior (convexHull ℝ Γ)) ∧
+    ∃ swap : Bool, ∃ αp αm : ℝ → ℝ, ContinuousOn αp (Icc 0 T₀) ∧ ContinuousOn αm (Icc 0 T₀) ∧
+      ∀ t ∈ Icc 0 T₀,
+        (∀ A B : ℝ, A • (cond swap rm rp t - b t) + B • (cond swap rp rm t - b t) = deriv b t ↔
+          A = αp t ∧ B = αm t) ∧ αm t &lt; 0 ∧ 0 &lt; αp t := by</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-persistent_quartic_contact_family"><p class="kicker">Proposition 6.4</p><h3>Fourth-order contact over a fixed interval</h3><p><code>Crossings.Manuscript.persistent_quartic_contact_family</code><br><a href="Crossings/SoCG/EXA.lean">Crossings/SoCG/EXA.lean</a>, lines 650 to 661.</p><pre><code>theorem proposition_H_2 {Γ : Set Space} [ChartedSpace ℝ Γ] {T₀ η : ℝ} {b rp rm c : ℝ → Space}
+    {ρ : ℝ → ℝ} {aB ap am : ℝ × ℝ → ℝ} (H : EXA.PrintedHyp Γ T₀ η b rp rm c ρ aB ap am) :
+    ∃ cm cp : Space, ∃ r &gt; (0:ℝ),
+      closure (ball cm r) ⊆ interior (convexHull ℝ Γ) ∧
+      closure (ball cp r) ⊆ interior (convexHull ℝ Γ) ∧
+      Disjoint (closure (ball cm r)) (closure (ball cp r)) ∧
+      ∀ (μ : Measure Space) [IsProbabilityMeasure μ] [NullSingletonClass μ], μ Γᶜ = 0 →
+      ∀ total m M : ℝ, 0 &lt; total → 0 &lt; m → m ≤ M →
+        CurveArcSampling.OnArc μ b 0 T₀ total m M →
+        CurveArcSampling.OnArc μ rp 0 T₀ total m M →
+        CurveArcSampling.OnArc μ rm 0 T₀ total m M →
+        EXA.CountConclusion Γ μ (ball cm r) (ball cp r) :=</code></pre><p class="back"><a href="#results">Return to results</a></p></section>
+<section class="result" id="result-segment_avoidance"><p class="kicker">Endpoint avoidance</p><h3>Avoidance of sets of zero Hausdorff measure by almost every segment</h3><p><code>Crossings.SoCG.segment_avoidance</code><br><a href="Crossings/SoCG/Supplement/SegmentAvoidanceArbitrary.lean">Crossings/SoCG/Supplement/SegmentAvoidanceArbitrary.lean</a>, lines 275 to 279.</p><pre><code>theorem segment_avoidance {d : ℕ} (_hd : 2 ≤ d) {K : Set (EuclideanSpace ℝ (Fin d))}
+    (_hK : IsCompact K) (_hconv : Convex ℝ K) {E : Set (EuclideanSpace ℝ (Fin d))}
+    (_hE : E ⊆ interior K) (hnull : μH[((d - 1 : ℕ) : ℝ)] E = 0) :
+    (volume.prod volume) {p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) |
+      p.1 ∈ interior K ∧ p.2 ∈ interior K ∧ (segment ℝ p.1 p.2 ∩ E).Nonempty} = 0 :=</code></pre><p class="back"><a href="#results">Return to results</a></p></section></main></body></html>
